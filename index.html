@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Pi Portal</title></head>
+<body>
+  <h2>Connecting to your Raspberry Pi…</h2>
+  <script>
+    (async()=>{
+      const res = await fetch('https://raw.githubusercontent.com/YOURNAME/pi-portal/main/url.txt?cachebust='+Date.now());
+      const url = await res.text();
+      if (url.startsWith('http')) window.location.href = url.trim();
+      else document.body.innerHTML = 'URL not set yet.';
+    })();
+  </script>
+</body></html>
